@@ -960,9 +960,9 @@ pre.rouge .w {
 <h1>The Khronos<sup>®</sup> Vulkan<sup>®</sup> API Registry</h1>
 <div class="details">
 <span id="author" class="author">Jon Leech</span><br>
-<span id="revnumber">version 1.4.369,</span>
-<span id="revdate">2026-11-20 01:04:25Z</span>
-<br><span id="revremark">from git branch: github-main commit: 33d3353757d83d6aca683120114fe74cc4eaf8fb</span>
+<span id="revnumber">version 1.4.370,</span>
+<span id="revdate">2026-12-04 01:47:13Z</span>
+<br><span id="revremark">from git branch: github-main commit: ec77e84a2a1d5c56f4fead970a1db9150ec39d1b</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -2310,6 +2310,15 @@ of that enumerated type.</p>
 <p>Otherwise, <code>name</code> must match the <code>name</code> of a <code>enum</code> which actually
 defines individual enumerant values.
 Those values are used to generate the type declaration.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>nodiscard</code> attribute is specified with a value of <code>"true"</code>, the
+generated C type declaration includes an attribute macro between <code>enum</code> and
+the type name, such as <code>typedef enum VKAPI_NODISCARD VkResult</code>.
+The macro is empty by default, and applications may define it (for example,
+as <code><a id="nodiscard"></a></code>) to request a compiler diagnostic when a value of this
+type returned from a command is ignored.
+<code>nodiscard</code> is optional and defaults to <code>"false"</code>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -6816,6 +6825,10 @@ Changes to the <code>.xml</code> files and Python scripts are logged in GitHub h
 <div class="sectionbody">
 <div class="ulist">
 <ul>
+<li>
+<p>2026-11-11 - Add the <code>nodiscard</code> attribute to <a href="#tag-type">enumerated
+type tags</a> (public issue 2849).</p>
+</li>
 <li>
 <p>2026-09-17 - Add <code>protect</code> attribute to the <a href="#tag-required-command"><code>type</code></a> tag in <code>require</code> blocks (internal issue 4950).</p>
 </li>
